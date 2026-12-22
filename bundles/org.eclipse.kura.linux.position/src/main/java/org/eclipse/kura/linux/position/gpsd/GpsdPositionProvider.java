@@ -98,7 +98,9 @@ public class GpsdPositionProvider implements PositionProvider, IObjectListener {
             executor.shutdown();
 
             try {
-                executor.awaitTermination(1, TimeUnit.MINUTES);
+                if (!executor.awaitTermination(1, TimeUnit.MINUTES)) {
+                    logger.warn("The fix validity check executor did not terminate within {} {}", 1, TimeUnit.MINUTES);
+                }
             } catch (InterruptedException e) {
                 logger.warn("Interrupted while waiting fix validity check executor shutdown", e);
                 Thread.currentThread().interrupt();
